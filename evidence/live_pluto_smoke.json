@@ -1,0 +1,108 @@
+{
+  "generated_utc": "2026-08-12T22:27:22.965481+00:00",
+  "endpoint": "https://data.cityofnewyork.us/resource/64uk-42ks.json",
+  "note": "HTTP from local Python. This is NOT proof of Apps Script UrlFetchApp execution.",
+  "bbl_normalization_defect": {
+    "symptom": "Querying MapPLUTO with a decimal-formatted BBL string (as Sheets may export numeric cells) can return empty results while the same parcel exists under a 10-digit normalized BBL.",
+    "broken_query_value": "1000160001.0",
+    "broken_http": 200,
+    "broken_record_count": 1,
+    "broken_error": "",
+    "normalized_value": "1000160001",
+    "fixed_http": 200,
+    "fixed_record_count": 1,
+    "fixed_sample": {
+      "bbl": "1000160001.00000000",
+      "address": "22 BATTERY PLACE",
+      "borough": "MN",
+      "zipcode": "10004",
+      "yearbuilt": "1886",
+      "numfloors": "3.0000000",
+      "bldgarea": "28732",
+      "landuse": "5"
+    },
+    "root_cause": "Sheet numeric/display formats and float conversion can produce BBL values like 1000160001.0; Socrata equality on bbl expects the canonical identifier form.",
+    "correction": "normalizeBbl_(): strip non-digits, drop decimal, zero-pad to 10 digits before URL query.",
+    "verified": true
+  },
+  "live_fetches": [
+    {
+      "bbl": "1000160001",
+      "http_status": 200,
+      "elapsed_ms": 288,
+      "record_count": 1,
+      "sample": {
+        "bbl": "1000160001.00000000",
+        "address": "22 BATTERY PLACE",
+        "borough": "MN",
+        "zipcode": "10004",
+        "yearbuilt": "1886",
+        "numfloors": "3.0000000",
+        "bldgarea": "28732",
+        "landuse": "5"
+      },
+      "error": ""
+    },
+    {
+      "bbl": "1000190001",
+      "http_status": 200,
+      "elapsed_ms": 288,
+      "record_count": 0,
+      "sample": null,
+      "error": ""
+    },
+    {
+      "bbl": "1000220001",
+      "http_status": 200,
+      "elapsed_ms": 295,
+      "record_count": 0,
+      "sample": null,
+      "error": ""
+    },
+    {
+      "bbl": "1000250001",
+      "http_status": 200,
+      "elapsed_ms": 335,
+      "record_count": 1,
+      "sample": {
+        "bbl": "1000250001.00000000",
+        "address": "55 BROAD STREET",
+        "borough": "MN",
+        "zipcode": "10004",
+        "yearbuilt": "1968",
+        "numfloors": "30.0000000",
+        "bldgarea": "406025",
+        "landuse": "5"
+      },
+      "error": ""
+    },
+    {
+      "bbl": "1000120001",
+      "http_status": 200,
+      "elapsed_ms": 288,
+      "record_count": 1,
+      "sample": {
+        "bbl": "1000120001.00000000",
+        "address": "1 BOWLING GREEN",
+        "borough": "MN",
+        "zipcode": "10004",
+        "yearbuilt": "1907",
+        "numfloors": "7.0000000",
+        "bldgarea": "320665",
+        "landuse": "8"
+      },
+      "error": ""
+    }
+  ],
+  "invalid_endpoint": {
+    "http_status": 404,
+    "body": "{\n  \"code\" : \"dataset.missing\",\n  \"error\" : true,\n  \"message\" : \"Not found\",\n  \"data\" : {\n    \"id\" : \"does-not-exist-xxxx\"\n  }\n}\n",
+    "classified_as": "HTTP_ERROR (non-200)"
+  },
+  "nonexistent_bbl": {
+    "bbl": "9999999999",
+    "http_status": 200,
+    "record_count": 0,
+    "classified_as": "NOT_FOUND if HTTP 200 and empty array"
+  }
+}

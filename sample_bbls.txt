@@ -1,0 +1,5 @@
+﻿# Sample BBLs used for live tests (public MapPLUTO)
+1000160001
+1000250001
+1000120001
+# Fictional demo rows live in Initialize Demo (not real for enrichment fixtures)
